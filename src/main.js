@@ -11,6 +11,7 @@ import { initDialogue, dialogueTick } from './dialogue.js';
 import { initHotels, updateHotels } from './hotels.js';
 import { initJet, updateJet } from './jet.js';
 import * as VEH from './vehicles30.js';
+import { initTouch } from './touch.js';
 const liveMixers = [];        // mixers for figures that are not street peds (palace guards, hosts)
 window.__liveMixers = liveMixers;
 import { buildOSMCity } from './osmcity.js';
@@ -7019,6 +7020,10 @@ function shopBuy() {
 window.__shop = () => ({ near: shopAt ? +shopAt.d.toFixed(1) : null, money: save.money, inv: save.inv || {}, good: shopBtn ? shopBtn.dataset.good : null });
 window.__shopUpdate = updateShopUI;
 
+// A new service worker takes over at once, but the open tab keeps running the old main.js.
+// Without this reload every report about a fixed bug is about the previous build.
+if (navigator.serviceWorker) navigator.serviceWorker.addEventListener('controllerchange', () => location.reload());
+
 const FPS_ON = /[?&]fps=1/.test(location.search);
 const fpsBox = FPS_ON ? (() => {
   const d = document.createElement('div');
@@ -7326,7 +7331,8 @@ function pedLoader() {
 }
 initHumans(() => pedLoader());
 initChars(() => pedLoader());
-initDialogue();               // NPC lines come from assets/dialogue.json, one bundle per job   // Mixamo lite pack: player + guards (real rifle clips, fingers, no plastic sheen)
+initDialogue();
+initTouch();                    // on a phone the game had no way to walk at all               // NPC lines come from assets/dialogue.json, one bundle per job   // Mixamo lite pack: player + guards (real rifle clips, fingers, no plastic sheen)
 
 /* ---------------- weapons: inventory, upgrades, models ---------------- */
 const WEAPONS = [

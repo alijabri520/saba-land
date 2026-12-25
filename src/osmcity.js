@@ -484,7 +484,7 @@ export function buildOSMCity(data, opt = {}) {
     const nr = nearestRoad(cx, cz);
     const gap = nr ? Math.hypot(nr[0] - cx, nr[1] - cz) - nr[2] : 1e9;
     const shopFront = !!nr && gap < 11 && nr[2] >= 4.5;
-    const euro = rnd() < 0.66;
+    const euro = true;   // Ali: every city is European — no Yemeni blocks anywhere
     const tint = euro
       ? [0.90 + rnd() * 0.07, 0.86 + rnd() * 0.07, 0.76 + rnd() * 0.08]
       : st3.tint;
