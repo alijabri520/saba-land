@@ -10,6 +10,7 @@ import { initChars, charInstance, charPlay, charBone, charGunClearance, charGrip
 import { initDialogue, dialogueTick } from './dialogue.js';
 import { initHotels, updateHotels } from './hotels.js';
 import { initJet, updateJet } from './jet.js';
+import * as VEH from './vehicles30.js';
 const liveMixers = [];        // mixers for figures that are not street peds (palace guards, hosts)
 window.__liveMixers = liveMixers;
 import { buildOSMCity } from './osmcity.js';
@@ -35,7 +36,7 @@ renderer.shadowMap.autoUpdate = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(55, 1, 0.08, 1400);
+const camera = new THREE.PerspectiveCamera(55, 1, 0.08, 300);   // fog hides the cut; 1400 m of draw distance killed the phone
 const MAX_ANISO = renderer.capabilities.getMaxAnisotropy();
 
 const world = new THREE.Group();
@@ -43,7 +44,7 @@ scene.add(world);
 
 const sun = new THREE.DirectionalLight(0xfff0dd, 3);
 sun.castShadow = true;
-sun.shadow.mapSize.set(1024, 1024);
+sun.shadow.mapSize.set(512, 512);   // one sun, small map: a mid-range Mali cannot afford more
 sun.shadow.camera.left = -40; sun.shadow.camera.right = 40;
 sun.shadow.camera.top = 40; sun.shadow.camera.bottom = -40;
 sun.shadow.camera.near = 1; sun.shadow.camera.far = 260;
@@ -2737,6 +2738,31 @@ async function buildCityReal(level) {
     try { window.__hotelLoader = () => pedLoader(); window.__world = world; initHotels(() => pedLoader(), { x: res.spawn.x, z: res.spawn.z }, world); } catch (e) { window.__hotelErr = String(e); }
   }
   buildTrafficReal(res.roadPaths);
+  // the real vehicle pack streams in after the city is up: 8 traffic models, nothing before
+  setTimeout(() => {
+    VEH.ensureTrafficNow().then(() => {
+      const ids = VEH.TRAFFIC_MODELS;
+      let n = 0;
+      for (let i = 0; i < traffic.length && n < 8; i += Math.max(1, Math.floor(traffic.length / 8))) {
+        const t = traffic[i];
+        if (!t || !t.mesh) continue;
+        try {
+          // TRAFFIC_MODELS now lists real vehicle-def ids; fall back to a model match for older builds
+          const wantId = ids[n % ids.length];
+          const def = (VEH.VEHICLE_DEFS || []).find((d) => d.id === wantId) || (VEH.VEHICLE_DEFS || []).find((d) => d.model === wantId);
+          if (!def) { window.__vehErr = 'no def for ' + wantId; continue; }
+          const veh = VEH.createVehicle(def.id, { lod: true });
+          veh.group.position.copy(t.mesh.position);
+          veh.group.rotation.y = t.mesh.rotation.y;
+          t.mesh.visible = false;                 // hide the placeholder body, keep its motion
+          world.add(veh.group);
+          t.veh = veh;
+          n++;
+        } catch (e) { window.__vehErr = String(e); }
+      }
+      window.__vehTraffic = n;
+    }).catch((e) => { window.__vehErr = String(e); });
+  }, 3000);
   createDriftSpots(res.roadPaths, data, res.spawn);
   return true;
 }
@@ -3120,11 +3146,11 @@ async function applyLevel(index) {
   if (!lvl.night) {
     scene.background = new THREE.Color(0x9dc4e8);
     if ('backgroundIntensity' in scene) scene.backgroundIntensity = 1;
-    scene.fog = new THREE.Fog(0xa9cbe9, 240, 950);
+    scene.fog = new THREE.Fog(0xa9cbe9, 55, 265);   // starts where the eye stops caring, ends just before the far plane
     if (sky) {
       try {
         sky.mapping = THREE.EquirectangularReflectionMapping;
-        const dome = new THREE.Mesh(new THREE.SphereGeometry(1100, 64, 32),
+        const dome = new THREE.Mesh(new THREE.SphereGeometry(260, 32, 16),
           new THREE.MeshBasicMaterial({ map: sky, side: THREE.BackSide, depthWrite: false, toneMapped: false }));
         dome.name = 'skyDome';
         dome.frustumCulled = false;
@@ -6993,11 +7019,32 @@ function shopBuy() {
 window.__shop = () => ({ near: shopAt ? +shopAt.d.toFixed(1) : null, money: save.money, inv: save.inv || {}, good: shopBtn ? shopBtn.dataset.good : null });
 window.__shopUpdate = updateShopUI;
 
+const FPS_ON = /[?&]fps=1/.test(location.search);
+const fpsBox = FPS_ON ? (() => {
+  const d = document.createElement('div');
+  d.style.cssText = 'position:fixed;top:8px;left:8px;z-index:99;font:12px/1.4 monospace;color:#0f0;background:rgba(0,0,0,.6);padding:6px 8px;border-radius:6px;white-space:pre';
+  document.body.appendChild(d);
+  return d;
+})() : null;
+let fpsT = 0, fpsFrames = 0;
+
 function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
   frames++;
   window.__frames = frames;
+  if (fpsBox) {
+    fpsFrames++; fpsT += dt;
+    if (fpsT >= 0.5) {
+      const info = renderer.info.render;
+      fpsBox.textContent = 'fps ' + Math.round(fpsFrames / fpsT) +
+        '\ncalls ' + info.calls + '\ntris ' + (info.triangles / 1000).toFixed(0) + 'k' +
+        '\npx ' + renderer.getPixelRatio() +
+        (performance.memory ? '\njs ' + Math.round(performance.memory.usedJSHeapSize / 1048576) + 'MB' : '');
+      window.__perf = { fps: Math.round(fpsFrames / fpsT), calls: info.calls, tris: info.triangles, px: renderer.getPixelRatio() };
+      fpsFrames = 0; fpsT = 0;
+    }
+  }
 
   if (state.mode === 'walk') { updateWalker(dt); state.speed *= 0.85; } else { stepPhysics(dt); }
   updateHouseDoor(dt);
@@ -7629,6 +7676,12 @@ function updatePeds(dt) {
   streamPeds(dt);
   if (walkerObj && window.__hotelManifest) updateHotels(dt, walkerObj.position);
   updateJet(dt, camera, walkerObj && walkerObj.position);
+  for (const t of traffic) {
+    if (!t.veh) continue;
+    t.veh.group.position.copy(t.mesh.position);
+    t.veh.group.rotation.y = t.mesh.rotation.y;
+    VEH.updateVehicle(t.veh, dt, t.speed || 6, 0);
+  }
   if (walkerMixer) walkerMixer.update(dt);
   for (let i = 0; i < liveMixers.length; i++) liveMixers[i].update(dt);   // guards and hosts were left in a T-pose: nothing ever advanced their mixers
   dialogueTick(dt, performance.now());

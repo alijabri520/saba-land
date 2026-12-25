@@ -1,0 +1,450 @@
+{
+ "root": "assets/vehicles/",
+ "count": 74,
+ "vehicles": [
+  {
+   "id": "sedan-sanaa",
+   "model": "sedan",
+   "type": "car",
+   "file": "assets/vehicles/sedan_black-lod.glb"
+  },
+  {
+   "id": "sedan-ibb",
+   "model": "sedan",
+   "type": "car",
+   "file": "assets/vehicles/sedan_black-lod.glb"
+  },
+  {
+   "id": "sedan-shibam",
+   "model": "sedan",
+   "type": "car",
+   "file": "assets/vehicles/sedan_black-lod.glb"
+  },
+  {
+   "id": "suv-marib",
+   "model": "suv",
+   "type": "car",
+   "file": "assets/vehicles/suv-lod.glb"
+  },
+  {
+   "id": "suv-bayda",
+   "model": "suv",
+   "type": "car",
+   "file": "assets/vehicles/suv-lod.glb"
+  },
+  {
+   "id": "suv-jawf",
+   "model": "suv",
+   "type": "car",
+   "file": "assets/vehicles/suv-lod.glb"
+  },
+  {
+   "id": "pickup-amran",
+   "model": "pickup",
+   "type": "car",
+   "file": "assets/vehicles/pickup-lod.glb"
+  },
+  {
+   "id": "van-hadramout",
+   "model": "van",
+   "type": "car",
+   "file": "assets/vehicles/van-lod.glb"
+  },
+  {
+   "id": "van-seiyun",
+   "model": "van",
+   "type": "car",
+   "file": "assets/vehicles/van-lod.glb"
+  },
+  {
+   "id": "taxi-aden",
+   "model": "sedan",
+   "type": "car",
+   "file": "assets/vehicles/sedan_black-lod.glb"
+  },
+  {
+   "id": "taxi-taiz",
+   "model": "sedan",
+   "type": "car",
+   "file": "assets/vehicles/sedan_black-lod.glb"
+  },
+  {
+   "id": "police-sanaa",
+   "model": "sedan",
+   "type": "car",
+   "file": "assets/vehicles/sedan_black-lod.glb"
+  },
+  {
+   "id": "police-aden",
+   "model": "sedan",
+   "type": "car",
+   "file": "assets/vehicles/sedan_black-lod.glb"
+  },
+  {
+   "id": "police-suv",
+   "model": "suv",
+   "type": "car",
+   "file": "assets/vehicles/suv-lod.glb"
+  },
+  {
+   "id": "coupe-aden",
+   "model": "coupe",
+   "type": "car",
+   "file": "assets/vehicles/sedan_white-lod.glb"
+  },
+  {
+   "id": "coupe-mokha",
+   "model": "coupe",
+   "type": "car",
+   "file": "assets/vehicles/sedan_white-lod.glb"
+  },
+  {
+   "id": "sedan-lahj",
+   "model": "sedan",
+   "type": "car",
+   "file": "assets/vehicles/sedan_black-lod.glb"
+  },
+  {
+   "id": "pickup-safer",
+   "model": "pickup",
+   "type": "car",
+   "file": "assets/vehicles/pickup-lod.glb"
+  },
+  {
+   "id": "pickup-abyan",
+   "model": "pickup",
+   "type": "car",
+   "file": "assets/vehicles/pickup-lod.glb"
+  },
+  {
+   "id": "taxi-sanaa",
+   "model": "sedan",
+   "type": "car",
+   "file": "assets/vehicles/sedan_black-lod.glb"
+  },
+  {
+   "id": "coupe-socotra",
+   "model": "coupe",
+   "type": "car",
+   "file": "assets/vehicles/sedan_white-lod.glb"
+  },
+  {
+   "id": "coupe-ferrari",
+   "model": "coupe",
+   "type": "car",
+   "file": "assets/vehicles/sedan_white-lod.glb"
+  },
+  {
+   "id": "concept-red",
+   "model": "concept",
+   "type": "car",
+   "file": "assets/vehicles/car_concept_body-lod.glb"
+  },
+  {
+   "id": "bike-street-sanaa",
+   "model": "bike",
+   "type": "bike",
+   "file": "assets/vehicles/motorcycle-lod.glb"
+  },
+  {
+   "id": "bike-sport-taiz",
+   "model": "bike",
+   "type": "bike",
+   "file": "assets/vehicles/motorcycle-lod.glb"
+  },
+  {
+   "id": "bike-dirt-hadramout",
+   "model": "bike",
+   "type": "bike",
+   "file": "assets/vehicles/motorcycle-lod.glb"
+  },
+  {
+   "id": "bike-scooter-aden",
+   "model": "bike",
+   "type": "bike",
+   "file": "assets/vehicles/motorcycle-lod.glb"
+  },
+  {
+   "id": "bike-cruiser-ibb",
+   "model": "bike",
+   "type": "bike",
+   "file": "assets/vehicles/motorcycle-lod.glb"
+  },
+  {
+   "id": "bike-sport-mokha",
+   "model": "bike",
+   "type": "bike",
+   "file": "assets/vehicles/motorcycle-lod.glb"
+  },
+  {
+   "id": "bike-cargo-marib",
+   "model": "bike",
+   "type": "bike",
+   "file": "assets/vehicles/motorcycle-lod.glb"
+  },
+  {
+   "id": "bike-safari-socotra",
+   "model": "bike",
+   "type": "bike",
+   "file": "assets/vehicles/motorcycle-lod.glb"
+  },
+  {
+   "id": "v3-executive-sedan",
+   "model": "v3-executive-sedan",
+   "type": "car",
+   "file": "assets/vehicles/executive-sedan-lod.glb"
+  },
+  {
+   "id": "v3-sport-sedan",
+   "model": "v3-sport-sedan",
+   "type": "car",
+   "file": "assets/vehicles/sport-sedan-lod.glb"
+  },
+  {
+   "id": "v3-hot-hatchback",
+   "model": "v3-hot-hatchback",
+   "type": "car",
+   "file": "assets/vehicles/hot-hatchback-lod.glb"
+  },
+  {
+   "id": "v3-retro-city-car",
+   "model": "v3-retro-city-car",
+   "type": "car",
+   "file": "assets/vehicles/retro-city-car-lod.glb"
+  },
+  {
+   "id": "v3-luxury-suv",
+   "model": "v3-luxury-suv",
+   "type": "car",
+   "file": "assets/vehicles/luxury-suv-lod.glb"
+  },
+  {
+   "id": "v3-electric-fastback",
+   "model": "v3-electric-fastback",
+   "type": "car",
+   "file": "assets/vehicles/electric-fastback-lod.glb"
+  },
+  {
+   "id": "v3-grand-tourer",
+   "model": "v3-grand-tourer",
+   "type": "car",
+   "file": "assets/vehicles/grand-tourer-lod.glb"
+  },
+  {
+   "id": "v3-muscle-coupe",
+   "model": "v3-muscle-coupe",
+   "type": "car",
+   "file": "assets/vehicles/muscle-coupe-lod.glb"
+  },
+  {
+   "id": "bus-electric-bus",
+   "model": "bus-electric-bus",
+   "type": "bus",
+   "file": "assets/vehicles/bus-electric-bus-lod.glb"
+  },
+  {
+   "id": "bus-articulated-bus",
+   "model": "bus-articulated-bus",
+   "type": "bus",
+   "file": "assets/vehicles/bus-articulated-bus-lod.glb"
+  },
+  {
+   "id": "bus-trolleybus",
+   "model": "bus-trolleybus",
+   "type": "bus",
+   "file": "assets/vehicles/bus-trolleybus-lod.glb"
+  },
+  {
+   "id": "bus-city-bus",
+   "model": "bus-city-bus",
+   "type": "bus",
+   "file": "assets/vehicles/bus-city-bus-lod.glb"
+  },
+  {
+   "id": "bus-minibus",
+   "model": "bus-minibus",
+   "type": "bus",
+   "file": "assets/vehicles/bus-minibus-lod.glb"
+  },
+  {
+   "id": "bus-school-bus",
+   "model": "bus-school-bus",
+   "type": "bus",
+   "file": "assets/vehicles/bus-school-bus-lod.glb"
+  },
+  {
+   "id": "bus-vintage-bus",
+   "model": "bus-vintage-bus",
+   "type": "bus",
+   "file": "assets/vehicles/bus-vintage-bus-lod.glb"
+  },
+  {
+   "id": "bus-double-decker-bus",
+   "model": "bus-double-decker-bus",
+   "type": "bus",
+   "file": "assets/vehicles/bus-double-decker-bus-lod.glb"
+  },
+  {
+   "id": "taxi-yellow",
+   "model": "v3-executive-sedan",
+   "type": "car",
+   "file": "assets/vehicles/executive-sedan-lod.glb"
+  },
+  {
+   "id": "taxi-white",
+   "model": "v3-executive-sedan",
+   "type": "car",
+   "file": "assets/vehicles/executive-sedan-lod.glb"
+  },
+  {
+   "id": "lux-flagship-luxury-saloon",
+   "model": "lux-flagship-luxury-saloon",
+   "type": "car",
+   "file": "assets/vehicles/flagship-luxury-saloon-lod.glb"
+  },
+  {
+   "id": "lux-v12-grand-tourer",
+   "model": "lux-v12-grand-tourer",
+   "type": "car",
+   "file": "assets/vehicles/v12-grand-tourer-lod.glb"
+  },
+  {
+   "id": "lux-apex-longtail-hypercar",
+   "model": "lux-apex-longtail-hypercar",
+   "type": "car",
+   "file": "assets/vehicles/apex-longtail-hypercar-lod.glb"
+  },
+  {
+   "id": "lux-vip-luxury-van",
+   "model": "lux-vip-luxury-van",
+   "type": "car",
+   "file": "assets/vehicles/vip-luxury-van-lod.glb"
+  },
+  {
+   "id": "lux-modern-luxury-convertible",
+   "model": "lux-modern-luxury-convertible",
+   "type": "car",
+   "file": "assets/vehicles/modern-luxury-convertible-lod.glb"
+  },
+  {
+   "id": "lux-seventies-luxury-convertible",
+   "model": "lux-seventies-luxury-convertible",
+   "type": "car",
+   "file": "assets/vehicles/seventies-luxury-convertible-lod.glb"
+  },
+  {
+   "id": "lux-grand-fin-convertible",
+   "model": "lux-grand-fin-convertible",
+   "type": "car",
+   "file": "assets/vehicles/grand-fin-convertible-lod.glb"
+  },
+  {
+   "id": "lux-riviera-boat-tail-speedster",
+   "model": "lux-riviera-boat-tail-speedster",
+   "type": "car",
+   "file": "assets/vehicles/riviera-boat-tail-speedster-lod.glb"
+  },
+  {
+   "id": "lux-azure-v12-grand-spider",
+   "model": "lux-azure-v12-grand-spider",
+   "type": "car",
+   "file": "assets/vehicles/azure-v12-grand-spider-lod.glb"
+  },
+  {
+   "id": "lux-desert-performance-pickup",
+   "model": "lux-desert-performance-pickup",
+   "type": "car",
+   "file": "assets/vehicles/desert-performance-pickup-lod.glb"
+  },
+  {
+   "id": "lux-luxury-crew-cab-pickup",
+   "model": "lux-luxury-crew-cab-pickup",
+   "type": "car",
+   "file": "assets/vehicles/luxury-crew-cab-pickup-lod.glb"
+  },
+  {
+   "id": "lux-electric-luxury-fastback",
+   "model": "lux-electric-luxury-fastback",
+   "type": "car",
+   "file": "assets/vehicles/electric-luxury-fastback-lod.glb"
+  },
+  {
+   "id": "tractor-semi",
+   "model": "truck-tractor",
+   "type": "truck",
+   "file": "assets/vehicles/tractor-unit-lod.glb"
+  },
+  {
+   "id": "truck-tractor",
+   "model": "truck-tractor",
+   "type": "truck",
+   "file": "assets/vehicles/tractor-unit-lod.glb"
+  },
+  {
+   "id": "truck-box",
+   "model": "truck-box",
+   "type": "truck",
+   "file": "assets/vehicles/box-truck-lod.glb"
+  },
+  {
+   "id": "truck-tipper",
+   "model": "truck-tipper",
+   "type": "truck",
+   "file": "assets/vehicles/tipper-truck-lod.glb"
+  },
+  {
+   "id": "truck-flatbed",
+   "model": "truck-flatbed",
+   "type": "truck",
+   "file": "assets/vehicles/flatbed-truck-lod.glb"
+  },
+  {
+   "id": "tuktuk-sanaa",
+   "model": "tuktuk",
+   "type": "tuktuk",
+   "file": "assets/vehicles/thai-tuk-tuk-lod.glb"
+  },
+  {
+   "id": "tuktuk-taiz",
+   "model": "tuktuk",
+   "type": "tuktuk",
+   "file": "assets/vehicles/thai-tuk-tuk-lod.glb"
+  },
+  {
+   "id": "tuktuk-hodeida",
+   "model": "tuktuk",
+   "type": "tuktuk",
+   "file": "assets/vehicles/thai-tuk-tuk-lod.glb"
+  },
+  {
+   "id": "truck-longnose",
+   "model": "truck-longnose",
+   "type": "truck",
+   "file": "assets/vehicles/long-nose-truck-lod.glb"
+  },
+  {
+   "id": "lambo-yellow",
+   "model": "v3-mid-engine-supercar",
+   "type": "car",
+   "file": "assets/vehicles/mid-engine-supercar-lod.glb"
+  },
+  {
+   "id": "lambo-black",
+   "model": "v3-mid-engine-supercar",
+   "type": "car",
+   "file": "assets/vehicles/mid-engine-supercar-lod.glb"
+  },
+  {
+   "id": "guard-black",
+   "model": "v3-executive-sedan",
+   "type": "car",
+   "file": "assets/vehicles/executive-sedan-lod.glb"
+  },
+  {
+   "id": "armored-suv",
+   "model": "v3-luxury-suv",
+   "type": "car",
+   "file": "assets/vehicles/luxury-suv-lod.glb"
+  }
+ ]
+}
