@@ -8,7 +8,7 @@ import { mergeGeometries } from '../lib/utils/BufferGeometryUtils.js';
 import { initHumans, humanInstance, loadHuman, humanGait, humanHold, humanApplyHold, humanRelax, HUMAN_SLUGS } from './humans.js';
 import { initChars, charInstance, charPlay, charBone, charGunClearance, charGripGun, charPeds, charMeta } from './chars.js';
 import { initDialogue, dialogueTick } from './dialogue.js';
-import { placeHotels } from './hotels.js';
+import { initHotels, updateHotels } from './hotels.js';
 const liveMixers = [];        // mixers for figures that are not street peds (palace guards, hosts)
 window.__liveMixers = liveMixers;
 import { buildOSMCity } from './osmcity.js';
@@ -2731,7 +2731,7 @@ async function buildCityReal(level) {
   // real hotel towers (GLB) on their own plots around the centre
   // hotels are 11 MB each: off by default until their plots are verified against the OSM footprints
   if (/[?&]hotels=1/.test(location.search)) {
-    try { placeHotels(() => pedLoader(), { x: res.spawn.x, z: res.spawn.z }, world); } catch (e) { window.__hotelErr = String(e); }
+    try { window.__hotelLoader = () => pedLoader(); window.__world = world; initHotels(() => pedLoader(), { x: res.spawn.x, z: res.spawn.z }, world); } catch (e) { window.__hotelErr = String(e); }
   }
   buildTrafficReal(res.roadPaths);
   createDriftSpots(res.roadPaths, data, res.spawn);
@@ -7624,6 +7624,7 @@ function updatePeds(dt) {
     if (p.mixer) p.mixer.update(dt);
   }
   streamPeds(dt);
+  if (walkerObj && window.__hotelManifest) updateHotels(dt, walkerObj.position);
   if (walkerMixer) walkerMixer.update(dt);
   for (let i = 0; i < liveMixers.length; i++) liveMixers[i].update(dt);   // guards and hosts were left in a T-pose: nothing ever advanced their mixers
   dialogueTick(dt, performance.now());

@@ -1,6 +1,6 @@
 {
   "pack": "hotels_web",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "units": "meter",
   "up_axis": "Y",
   "front_axis": "-Z",
@@ -45,20 +45,27 @@
         ]
       },
       "files": {
+        "exterior": "hotel1_exterior.glb",
+        "interior": "hotel1_interior.glb",
         "full": "hotel1_full.glb",
         "lod": "hotel1_lod.glb"
       },
       "bytes": {
-        "full": 2722396,
+        "exterior": 1580852,
+        "interior": 1347496,
+        "full": 2744476,
         "lod": 183208
       },
       "triangles": {
-        "full": 47788,
-        "lod": 4200
+        "exterior": 26040,
+        "interior": 18239,
+        "full": 44279,
+        "lod": 4142
       },
       "compression": {
-        "mesh": "KHR_mesh_quantization (native in three.js)",
-        "texture": "EXT_texture_webp @384px"
+        "mesh": "quantize (KHR_mesh_quantization)",
+        "texture": "WebP 384",
+        "node_names": "preserved"
       },
       "elevator": {
         "shaft_node": "hotel1_elevator_shaft",
@@ -334,7 +341,21 @@
           "radius": 8.0
         }
       ],
-      "license": "CC0-1.0"
+      "license": "CC0-1.0",
+      "load": {
+        "exterior": "always (lod beyond 120 m)",
+        "interior": "on_enter",
+        "keep_exterior_mounted": true
+      },
+      "elevator_in": "exterior",
+      "interior_note": "interior GLB has no elevator nodes: shaft, landing doors, car and buttons live in the exterior file.",
+      "nodes": {
+        "exterior": 111,
+        "interior": 2,
+        "doors_exterior": 95,
+        "elevator_nodes_exterior": 37,
+        "sign_nodes_exterior": 0
+      }
     },
     {
       "id": "hotel2",
@@ -369,20 +390,27 @@
         ]
       },
       "files": {
+        "exterior": "hotel2_exterior.glb",
+        "interior": "hotel2_interior.glb",
         "full": "hotel2_full.glb",
         "lod": "hotel2_lod.glb"
       },
       "bytes": {
-        "full": 2795788,
+        "exterior": 1887536,
+        "interior": 1102308,
+        "full": 2809384,
         "lod": 148188
       },
       "triangles": {
-        "full": 44300,
-        "lod": 4200
+        "exterior": 28247,
+        "interior": 13565,
+        "full": 41812,
+        "lod": 4038
       },
       "compression": {
-        "mesh": "KHR_mesh_quantization (native in three.js)",
-        "texture": "EXT_texture_webp @384px"
+        "mesh": "quantize (KHR_mesh_quantization)",
+        "texture": "WebP 384",
+        "node_names": "preserved"
       },
       "elevator": {
         "shaft_node": "hotel2_elevator_shaft",
@@ -601,7 +629,21 @@
           "radius": 8.0
         }
       ],
-      "license": "CC0-1.0"
+      "license": "CC0-1.0",
+      "load": {
+        "exterior": "always (lod beyond 120 m)",
+        "interior": "on_enter",
+        "keep_exterior_mounted": true
+      },
+      "elevator_in": "exterior",
+      "interior_note": "interior GLB has no elevator nodes: shaft, landing doors, car and buttons live in the exterior file.",
+      "nodes": {
+        "exterior": 84,
+        "interior": 2,
+        "doors_exterior": 71,
+        "elevator_nodes_exterior": 28,
+        "sign_nodes_exterior": 0
+      }
     },
     {
       "id": "hotel3",
@@ -638,20 +680,27 @@
         ]
       },
       "files": {
+        "exterior": "hotel3_exterior.glb",
+        "interior": "hotel3_interior.glb",
         "full": "hotel3_full.glb",
         "lod": "hotel3_lod.glb"
       },
       "bytes": {
-        "full": 2952632,
+        "exterior": 1966508,
+        "interior": 1184388,
+        "full": 2969128,
         "lod": 150040
       },
       "triangles": {
-        "full": 50720,
-        "lod": 4200
+        "exterior": 32808,
+        "interior": 15135,
+        "full": 47943,
+        "lod": 4015
       },
       "compression": {
-        "mesh": "KHR_mesh_quantization (native in three.js)",
-        "texture": "EXT_texture_webp @384px"
+        "mesh": "quantize (KHR_mesh_quantization)",
+        "texture": "WebP 384",
+        "node_names": "preserved"
       },
       "elevator": {
         "shaft_node": "hotel3_elevator_shaft",
@@ -889,7 +938,21 @@
           "radius": 8.0
         }
       ],
-      "license": "CC0-1.0"
+      "license": "CC0-1.0",
+      "load": {
+        "exterior": "always (lod beyond 120 m)",
+        "interior": "on_enter",
+        "keep_exterior_mounted": true
+      },
+      "elevator_in": "exterior",
+      "interior_note": "interior GLB has no elevator nodes: shaft, landing doors, car and buttons live in the exterior file.",
+      "nodes": {
+        "exterior": 93,
+        "interior": 2,
+        "doors_exterior": 79,
+        "elevator_nodes_exterior": 31,
+        "sign_nodes_exterior": 0
+      }
     },
     {
       "id": "hotel4",
@@ -922,20 +985,27 @@
         ]
       },
       "files": {
+        "exterior": "hotel4_exterior.glb",
+        "interior": "hotel4_interior.glb",
         "full": "hotel4_full.glb",
         "lod": "hotel4_lod.glb"
       },
       "bytes": {
-        "full": 2422956,
+        "exterior": 1594476,
+        "interior": 1021040,
+        "full": 2436364,
         "lod": 147936
       },
       "triangles": {
-        "full": 37916,
-        "lod": 4200
+        "exterior": 23618,
+        "interior": 12022,
+        "full": 35640,
+        "lod": 4026
       },
       "compression": {
-        "mesh": "KHR_mesh_quantization (native in three.js)",
-        "texture": "EXT_texture_webp @384px"
+        "mesh": "quantize (KHR_mesh_quantization)",
+        "texture": "WebP 384",
+        "node_names": "preserved"
       },
       "elevator": {
         "shaft_node": "hotel4_elevator_shaft",
@@ -1135,11 +1205,50 @@
           "radius": 8.0
         }
       ],
-      "license": "CC0-1.0"
+      "license": "CC0-1.0",
+      "load": {
+        "exterior": "always (lod beyond 120 m)",
+        "interior": "on_enter",
+        "keep_exterior_mounted": true
+      },
+      "elevator_in": "exterior",
+      "interior_note": "interior GLB has no elevator nodes: shaft, landing doors, car and buttons live in the exterior file.",
+      "nodes": {
+        "exterior": 75,
+        "interior": 2,
+        "doors_exterior": 63,
+        "elevator_nodes_exterior": 25,
+        "sign_nodes_exterior": 0
+      }
     }
   ],
   "totals": {
-    "full_mb": 10.39,
-    "lod_mb": 0.6
+    "exterior_mb": 6.7,
+    "interior_mb": 4.44,
+    "full_mb": 10.45,
+    "lod_mb": 0.6,
+    "per_hotel_all_variants_mb": 22.2,
+    "streaming_set_mb": 11.74
+  },
+  "loading": {
+    "policy": "never load all hotels at once",
+    "lod": {
+      "file": "hotelN_lod.glb",
+      "when": "distance > 120 m",
+      "triangles": 4200
+    },
+    "exterior": {
+      "file": "hotelN_exterior.glb",
+      "when": "distance <= 120 m (approach)",
+      "triangles": "23.6k-32.8k"
+    },
+    "interior": {
+      "file": "hotelN_interior.glb",
+      "when": "player enters the building",
+      "triangles": "12.0k-18.2k"
+    },
+    "keep_exterior_mounted": true,
+    "elevator": "all elevator nodes (shaft, landing doors, car, buttons) are in the exterior file",
+    "note": "exterior + interior of the same hotel are ~2.4-3.0 MB together; they never load together at a distance"
   }
 }

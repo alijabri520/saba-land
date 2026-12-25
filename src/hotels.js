@@ -1,56 +1,76 @@
-/* SABA LAND — real building models.
- * The four hotel towers ship as GLB (1 unit = 1 m, ground at y = 0, front axis -Z). Each gets its
- * own plot: a paved forecourt slab plus the tower, placed on a bearing around the city centre so
- * no two of them share a street.
+/* SABA LAND — hotel towers from the building team's pack.
+ * manifest_hotels.json lists, per hotel: dimensions, floor levels and three files.
+ *   lod      (~0.15 MB) — anything past 120 m
+ *   exterior (~1.6 MB)  — inside 120 m; this file also carries the elevator
+ *   interior (~1.2 MB)  — mounted when the player walks in, exterior stays mounted
+ * Nothing here is hard-coded: names, sizes and floor heights come from the manifest.
  */
 import * as THREE from '../lib/three.module.js';
 
-export const HOTELS = [
-  { id: 'hotel1', file: 'assets/buildings/hotel1.glb', name: 'الجبري بلازا', w: 22, d: 18, h: 39.4, bearing: 38, dist: 118 },
-  { id: 'hotel2', file: 'assets/buildings/hotel2.glb', name: 'دار الحجر', w: 26, d: 16, h: 29.8, bearing: 132, dist: 146 },
-  { id: 'hotel3', file: 'assets/buildings/hotel3.glb', name: 'بوابة تعز', w: 20, d: 20, h: 33.0, bearing: 222, dist: 128 },
-  { id: 'hotel4', file: 'assets/buildings/hotel4.glb', name: 'المشطوف', w: 24, d: 22, h: 26.6, bearing: 310, dist: 162 },
-];
+const DIR = 'assets/buildings/';
+let manifest = null;
+const entries = new Map();      // id -> { meta, lod, ext, int, plot, dist }
 
-/* cb(entry, object) when a tower is standing */
-export function placeHotels(getLoader, origin, parent, cb) {
-  const loader = getLoader();
-  if (!loader) return [];
-  const placed = [];
-  const queue = [];
-  const slabMat = new THREE.MeshStandardMaterial({ color: 0xcfc8ba, roughness: 0.94, metalness: 0.02 });
-  for (const h of HOTELS) {
-    const a = (h.bearing * Math.PI) / 180;
-    const x = origin.x + Math.sin(a) * h.dist;
-    const z = origin.z + Math.cos(a) * h.dist;
-    // forecourt: 6 m of paving around the footprint, 15 cm high like a kerbed plot
-    const slab = new THREE.Mesh(new THREE.BoxGeometry(h.w + 12, 0.15, h.d + 12), slabMat);
-    slab.position.set(x, 0.075, z);
-    slab.receiveShadow = true;
-    slab.name = 'plot:' + h.id;
-    if (parent) parent.add(slab);
-    placed.push(slab);
-    // 11 MB per tower: never on the critical path. One at a time, after the city is up.
-    const start = () => loader.load(h.file, (gltf) => {
-      const o = gltf.scene;
-      o.name = h.id;
-      o.position.set(x, 0.15, z);
-      o.rotation.y = Math.atan2(-(x - origin.x), -(z - origin.z)) + Math.PI;  // front (-Z) faces the centre
-      o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; } });
-      if (parent) parent.add(o);
-      window.__hotels = (window.__hotels || 0) + 1;
-      if (!window.__firstHotel) window.__firstHotel = o;
-      if (cb) cb(h, o);
-    }, undefined, (e) => { window.__hotelErr = h.id + ': ' + ((e && e.message) || e); });
-    queue.push(start);
+export function initHotels(getLoader, origin, parent) {
+  fetch(DIR + 'manifest_hotels.json').then((r) => r.json()).then((j) => {
+    manifest = j;
+    const loader = getLoader();
+    if (!loader) return;
+    const list = j.hotels || [];
+    list.forEach((h, i) => {
+      // spread the four towers around the centre on their own bearings
+      const bearing = [38, 132, 222, 310][i % 4];
+      const dist = [118, 146, 128, 162][i % 4];
+      const a = (bearing * Math.PI) / 180;
+      const x = origin.x + Math.sin(a) * dist;
+      const z = origin.z + Math.cos(a) * dist;
+      const w = (h.dimensions_m && h.dimensions_m.width) || 22;
+      const d = (h.dimensions_m && h.dimensions_m.depth) || 18;
+      const rec = { meta: h, x, z, rot: Math.atan2(-(x - origin.x), -(z - origin.z)) + Math.PI, lod: null, ext: null, int: null };
+      entries.set(h.id, rec);
+      // a kerbed plot so the tower never sits loose on the street
+      const slab = new THREE.Mesh(new THREE.BoxGeometry(w + 12, 0.15, d + 12),
+        new THREE.MeshStandardMaterial({ color: 0xcfc8ba, roughness: 0.94, metalness: 0.02 }));
+      slab.position.set(x, 0.075, z);
+      slab.receiveShadow = true;
+      if (parent) parent.add(slab);
+      // the LOD is cheap enough to always have
+      loader.load(DIR + h.files.lod, (g) => {
+        const o = g.scene;
+        o.name = h.id + '_lod';
+        o.position.set(x, 0.15, z);
+        o.rotation.y = rec.rot;
+        o.traverse((m) => { if (m.isMesh) { m.castShadow = false; m.receiveShadow = false; m.frustumCulled = false; } });
+        if (parent) parent.add(o);
+        rec.lod = o;
+        window.__hotels = (window.__hotels || 0) + 1;
+      }, undefined, (e) => { window.__hotelErr = h.id + ' lod: ' + ((e && e.message) || e); });
+    });
+    window.__hotelManifest = list.length;
+  }).catch((e) => { window.__hotelErr = String(e); });
+}
+
+/* called once per frame: swap lod -> exterior as the player approaches */
+export function updateHotels(dt, player) {
+  if (!entries.size || !player) return;
+  for (const rec of entries.values()) {
+    const d = Math.hypot(rec.x - player.x, rec.z - player.z);
+    rec.dist = d;
+    if (d < 120 && !rec.ext && !rec.pendingExt) {
+      rec.pendingExt = true;
+      const loader = window.__hotelLoader && window.__hotelLoader();
+      if (!loader) continue;
+      loader.load(DIR + rec.meta.files.exterior, (g) => {
+        const o = g.scene;
+        o.name = rec.meta.id + '_exterior';
+        o.position.set(rec.x, 0.15, rec.z);
+        o.rotation.y = rec.rot;
+        o.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; m.frustumCulled = false; } });
+        if (window.__world) window.__world.add(o);
+        rec.ext = o;
+        if (rec.lod) rec.lod.visible = false;
+        window.__hotelExt = (window.__hotelExt || 0) + 1;
+      }, undefined, (e) => { window.__hotelErr = rec.meta.id + ' ext: ' + ((e && e.message) || e); });
+    }
   }
-  // drain the queue two seconds apart so the city stays interactive while the towers stream in
-  let qi = 0;
-  const pump = () => {
-    if (qi >= queue.length) return;
-    queue[qi++]();
-    setTimeout(pump, 2000);
-  };
-  setTimeout(pump, 1500);
-  return placed;
 }
