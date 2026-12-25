@@ -2733,11 +2733,32 @@ async function buildCityReal(level) {
   pendingSpawn = res.spawn;
 
   // real hotel towers (GLB) on their own plots around the centre
-  // the private jet parks on its own apron beside the city until the airport exists
-  try { initJet(() => pedLoader(), world, { x: res.spawn.x + 210, z: res.spawn.z - 190 }); } catch (e) { window.__jetErr = String(e); }   // open ground: the first spot was behind a city block
+  // ---- airfield: a flat, building-free apron so the jet is not parked in a street ----
+  const AIR = { x: res.spawn.x + 330, z: res.spawn.z - 300, w: 200, d: 160 };
+  window.__airfield = AIR;
+  window.__vehLoader = () => pedLoader();
+  try {
+    const pad = new THREE.Mesh(new THREE.PlaneGeometry(AIR.w, AIR.d),
+      new THREE.MeshStandardMaterial({ color: 0x8f9a86, roughness: 0.97, metalness: 0 }));
+    pad.rotation.x = -Math.PI / 2;
+    pad.position.set(AIR.x, 0.02, AIR.z);
+    pad.receiveShadow = true;
+    world.add(pad);
+    let hidden = 0;
+    if (res.buildGroup) {
+      res.buildGroup.children.slice().forEach((c) => {
+        const cx = c.userData && c.userData.cx, cz = c.userData && c.userData.cz;
+        if (cx === undefined || cz === undefined) return;
+        if (Math.abs(cx - AIR.x) < AIR.w / 2 + 20 && Math.abs(cz - AIR.z) < AIR.d / 2 + 20) { c.visible = false; hidden++; }
+      });
+    }
+    window.__airfieldCleared = hidden;
+  } catch (e) { window.__airErr = String(e); }
+  try { initJet(() => pedLoader(), world, { x: AIR.x, z: AIR.z }); } catch (e) { window.__jetErr = String(e); }
+
   // hotels are 11 MB each: off by default until their plots are verified against the OSM footprints
   if (/[?&]hotels=1/.test(location.search)) {
-    try { window.__hotelLoader = () => pedLoader(); window.__world = world; initHotels(() => pedLoader(), { x: res.spawn.x, z: res.spawn.z }, world); } catch (e) { window.__hotelErr = String(e); }
+    try { window.__hotelLoader = () => pedLoader(); window.__vehLoader = () => pedLoader(); window.__world = world; initHotels(() => pedLoader(), { x: res.spawn.x, z: res.spawn.z }, world); } catch (e) { window.__hotelErr = String(e); }
   }
   buildTrafficReal(res.roadPaths);
   // the real vehicle pack streams in after the city is up: 8 traffic models, nothing before
