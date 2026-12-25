@@ -2,7 +2,7 @@
    Shell files are precached on install; everything else (city data, cars, textures,
    voices, skies) is cached the first time it is used, so the second visit is instant
    and the game keeps working offline. */
-const VERSION = 'saba-v1';
+const VERSION = '"saba-20261225-225600"';
 const SHELL = [
   './', './index.html', './manifest.json',
   './src/ui.css', './src/main.js', './src/osmcity.js', './src/nav.js', './src/carphys.js', './src/drift.js',

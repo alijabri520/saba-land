@@ -9,6 +9,7 @@ import { initHumans, humanInstance, loadHuman, humanGait, humanHold, humanApplyH
 import { initChars, charInstance, charPlay, charBone, charGunClearance, charGripGun, charPeds, charMeta } from './chars.js';
 import { initDialogue, dialogueTick } from './dialogue.js';
 import { initHotels, updateHotels } from './hotels.js';
+import { initJet, updateJet } from './jet.js';
 const liveMixers = [];        // mixers for figures that are not street peds (palace guards, hosts)
 window.__liveMixers = liveMixers;
 import { buildOSMCity } from './osmcity.js';
@@ -2729,6 +2730,8 @@ async function buildCityReal(level) {
   pendingSpawn = res.spawn;
 
   // real hotel towers (GLB) on their own plots around the centre
+  // the private jet parks on its own apron beside the city until the airport exists
+  try { initJet(() => pedLoader(), world, { x: res.spawn.x, z: res.spawn.z }); } catch (e) { window.__jetErr = String(e); }
   // hotels are 11 MB each: off by default until their plots are verified against the OSM footprints
   if (/[?&]hotels=1/.test(location.search)) {
     try { window.__hotelLoader = () => pedLoader(); window.__world = world; initHotels(() => pedLoader(), { x: res.spawn.x, z: res.spawn.z }, world); } catch (e) { window.__hotelErr = String(e); }
@@ -7625,6 +7628,7 @@ function updatePeds(dt) {
   }
   streamPeds(dt);
   if (walkerObj && window.__hotelManifest) updateHotels(dt, walkerObj.position);
+  updateJet(dt, camera, walkerObj && walkerObj.position);
   if (walkerMixer) walkerMixer.update(dt);
   for (let i = 0; i < liveMixers.length; i++) liveMixers[i].update(dt);   // guards and hosts were left in a T-pose: nothing ever advanced their mixers
   dialogueTick(dt, performance.now());
