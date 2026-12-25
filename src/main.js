@@ -12,6 +12,7 @@ import { initHotels, updateHotels } from './hotels.js';
 import { initJet, updateJet } from './jet.js';
 import * as VEH from './vehicles30.js';
 import { initTouch } from './touch.js';
+import { parkPalaceCars, paintApron } from './parkcars.js';
 const liveMixers = [];        // mixers for figures that are not street peds (palace guards, hosts)
 window.__liveMixers = liveMixers;
 import { buildOSMCity } from './osmcity.js';
@@ -2733,7 +2734,7 @@ async function buildCityReal(level) {
 
   // real hotel towers (GLB) on their own plots around the centre
   // the private jet parks on its own apron beside the city until the airport exists
-  try { initJet(() => pedLoader(), world, { x: res.spawn.x, z: res.spawn.z }); } catch (e) { window.__jetErr = String(e); }
+  try { initJet(() => pedLoader(), world, { x: res.spawn.x + 210, z: res.spawn.z - 190 }); } catch (e) { window.__jetErr = String(e); }   // open ground: the first spot was behind a city block
   // hotels are 11 MB each: off by default until their plots are verified against the OSM footprints
   if (/[?&]hotels=1/.test(location.search)) {
     try { window.__hotelLoader = () => pedLoader(); window.__world = world; initHotels(() => pedLoader(), { x: res.spawn.x, z: res.spawn.z }, world); } catch (e) { window.__hotelErr = String(e); }
@@ -7682,6 +7683,11 @@ function updatePeds(dt) {
   streamPeds(dt);
   if (walkerObj && window.__hotelManifest) updateHotels(dt, walkerObj.position);
   updateJet(dt, camera, walkerObj && walkerObj.position);
+  if (!window.__parkedDone && window.__playerHouse && window.__jetHome) {
+    window.__parkedDone = 1;
+    parkPalaceCars(world);            // the yard was empty: four cars standing in front of the gate
+    paintApron(world, window.__jetHome);
+  }
   for (const t of traffic) {
     if (!t.veh) continue;
     t.veh.group.position.copy(t.mesh.position);
