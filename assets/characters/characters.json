@@ -1,0 +1,498 @@
+{
+  "version": "1.7",
+  "rig": {
+    "type": "mixamo",
+    "hand_bone": "mixamorig:RightHand",
+    "fingers_per_hand_bones": "Thumb1-4, Index1-4, Middle1-4, Ring1-4, Pinky1-4",
+    "default_clip": "Idle_2_fbx",
+    "clips": [
+      "Idle_2_fbx",
+      "Rifle_Idle",
+      "Rifle_Aiming_Idle",
+      "Rifle_Walk",
+      "Reloading",
+      "Firing_Rifle",
+      "Aiming_Gun_fbx",
+      "Block_With_Rifle_fbx",
+      "Walking"
+    ]
+  },
+  "characters": [
+    {
+      "id": "guard_swat",
+      "name": "حارس أمني",
+      "file": "Swat.glb",
+      "file_lite": "lite/Swat.glb",
+      "role": "حارس",
+      "height_m": 1.57,
+      "bones": 69,
+      "fingers": 21,
+      "note": "شرطي تكتيكي — سترة وواقيات رُكب وحافظة مسدس",
+      "rig": "mixamo",
+      "hand_bone": "mixamorig:RightHand",
+      "walk_clip": "Walking"
+    },
+    {
+      "id": "lawyer_joe",
+      "name": "محامي",
+      "file": "Joe.glb",
+      "file_lite": "lite/Joe.glb",
+      "role": "محامي",
+      "height_m": 1.72,
+      "bones": 65,
+      "fingers": 32,
+      "note": "بدلة كحلية وكرافة",
+      "rig": "mixamo",
+      "hand_bone": "mixamorig:RightHand",
+      "walk_clip": "Walking"
+    },
+    {
+      "id": "worker_pete",
+      "name": "عامل ورشة",
+      "file": "Pete.glb",
+      "file_lite": "lite/Pete.glb",
+      "role": "عامل",
+      "height_m": 1.72,
+      "bones": 65,
+      "fingers": 32,
+      "note": "سترة عاكسة وخوذة — يصلح ورشة أو محطة وقود",
+      "rig": "mixamo",
+      "hand_bone": "mixamorig:RightHand",
+      "walk_clip": "Walking"
+    },
+    {
+      "id": "citizen_james",
+      "name": "شاب بالهودي",
+      "file": "James.glb",
+      "file_lite": "lite/James.glb",
+      "role": "مواطن",
+      "height_m": 1.73,
+      "bones": 65,
+      "fingers": 32,
+      "note": "هودي أسود وهيدفون",
+      "rig": "mixamo",
+      "hand_bone": "mixamorig:RightHand",
+      "walk_clip": "Walking"
+    },
+    {
+      "id": "citizen_josh",
+      "name": "مواطن بقميص",
+      "file": "Josh.glb",
+      "file_lite": "lite/Josh.glb",
+      "role": "مواطن",
+      "height_m": 1.72,
+      "bones": 65,
+      "fingers": 32,
+      "note": "قميص داكن وجينز",
+      "rig": "mixamo",
+      "hand_bone": "mixamorig:RightHand",
+      "walk_clip": "Walking"
+    },
+    {
+      "id": "citizen_david",
+      "name": "رجل ببولو",
+      "file": "David.glb",
+      "file_lite": "lite/David.glb",
+      "role": "مواطن",
+      "height_m": 1.68,
+      "bones": 65,
+      "fingers": 32,
+      "note": "بولو أسود",
+      "rig": "mixamo",
+      "hand_bone": "mixamorig:RightHand",
+      "walk_clip": "Walking"
+    },
+    {
+      "id": "citizen_adam",
+      "name": "شاب بترنق",
+      "file": "Adam.glb",
+      "file_lite": "lite/Adam.glb",
+      "role": "مواطن",
+      "height_m": 1.71,
+      "bones": 65,
+      "fingers": 32,
+      "note": "ترنق فضّي — أُصلح لمعانه",
+      "rig": "mixamo",
+      "hand_bone": "mixamorig:RightHand",
+      "walk_clip": "Walking"
+    },
+    {
+      "id": "citizen_leonard",
+      "name": "رجل بملابس سوداء",
+      "file": "Leonard.glb",
+      "file_lite": "lite/Leonard.glb",
+      "role": "مواطن",
+      "height_m": 1.72,
+      "bones": 65,
+      "fingers": 32,
+      "note": "قميص أسود — أُصلح لمعانه",
+      "rig": "mixamo",
+      "hand_bone": "mixamorig:RightHand",
+      "walk_clip": "Walking"
+    },
+    {
+      "id": "citizen_brian",
+      "name": "شاب بتيشيرت",
+      "file": "Brian.glb",
+      "file_lite": "lite/Brian.glb",
+      "role": "مواطن",
+      "height_m": 1.7,
+      "bones": 65,
+      "fingers": 32,
+      "note": "تيشيرت أبيض وجينز ووشاح",
+      "rig": "mixamo",
+      "hand_bone": "mixamorig:RightHand",
+      "walk_clip": "Walking"
+    },
+    {
+      "id": "clerk_martha",
+      "name": "موظفة",
+      "file": "Martha.glb",
+      "file_lite": "lite/Martha.glb",
+      "role": "بائعة",
+      "height_m": 1.71,
+      "bones": 65,
+      "fingers": 32,
+      "note": "بدلة كحلية — تصلح محامية أو بائعة",
+      "rig": "mixamo",
+      "hand_bone": "mixamorig:RightHand",
+      "walk_clip": "Walking"
+    },
+    {
+      "id": "grandmother",
+      "name": "جدة",
+      "file": "Grandmother.glb",
+      "file_lite": "Grandmother_hi.glb",
+      "role": "مواطنة",
+      "height_m": 1.6,
+      "bones": 24,
+      "fingers": 0,
+      "clips": [
+        "Idle",
+        "walk",
+        "run"
+      ],
+      "license": "CC0-1.0",
+      "source": "https://grab3d.com/models/characters/elderly-woman/",
+      "note": "عجوز واقعية: شعر أبيض، كارديجان أصفر، بنطال زيتي، حذاء مشي. الأذرع نازلة جنب الجسم في كل المقاطع (تدوير الكتف ٢٠°). ٢٤ عظمة بدون أصابع",
+      "rig": "grab3d-armature",
+      "hand_bone": "RightHand",
+      "note_rig": "ريج مستقل بدون بادئة mixamo وبدون عظام أصابع — لا يُخلط مع كود الميكسامو"
+    },
+    {
+      "id": "woman_abaya",
+      "name": "امرأة بعباية سوداء",
+      "file": "clothing/Martha_abaya_hijab.glb",
+      "file_lite": "clothing/Martha_abaya_hijab.glb",
+      "role": "مواطنة",
+      "base": "Martha",
+      "height_m": 1.75,
+      "bones": 63,
+      "fingers": 32,
+      "rig": "mixamo",
+      "hand_bone": "mixamorig:RightHand",
+      "walk_clip": "Walking",
+      "note": "الطقم الأول — عباية سوداء سادة + حجاب أسود يغطي الرأس، تطريز ذهبي على الأكمام. هذا اللبس اليومي في الشارع."
+    },
+    {
+      "id": "woman_zubun",
+      "name": "امرأة بزبن مطرّز",
+      "file": "clothing/Martha_zubun_hijab.glb",
+      "file_lite": "clothing/Martha_zubun_hijab.glb",
+      "role": "مواطنة",
+      "base": "Martha",
+      "height_m": 1.77,
+      "bones": 63,
+      "fingers": 32,
+      "rig": "mixamo",
+      "hand_bone": "mixamorig:RightHand",
+      "walk_clip": "Walking",
+      "note": "الطقم الثاني — ثوب/زبن أخضر مطرّز بالذهبي (رقبة وحاشية وأكمام) مع دوباتا بنفس القماش، وحجاب أسود يغطي الرأس، وحذاء بسيط. نساء الحي القديم. بلا نقاب.",
+      "size_mb": 1.93
+    }
+  ],
+  "pending": [],
+  "pedestrians": [
+    {
+      "id": "ped_m_white_navy",
+      "name": "شاب قميص أبيض وبنطال كحلي",
+      "file": "peds/ped_m_white_navy.glb",
+      "source": "Adam.glb",
+      "scale": 1.02,
+      "height_m": 1.74,
+      "palette": {
+        "light": "f2f2f2",
+        "dark": "2b3a55"
+      },
+      "rig": "mixamo",
+      "default_clip": "Idle_2_fbx",
+      "walk_clip": "Walking",
+      "note": "قميص فاتح + بنطال غامق"
+    },
+    {
+      "id": "ped_child_grey",
+      "name": "طفل رمادي",
+      "file": "peds/ped_child_grey.glb",
+      "source": "Adam.glb",
+      "scale": 0.66,
+      "height_m": 1.13,
+      "palette": {
+        "light": "d9d9d9",
+        "dark": "1e1e1e"
+      },
+      "rig": "mixamo",
+      "default_clip": "Idle_2_fbx",
+      "walk_clip": "Walking",
+      "note": "طفل — مقياس ٠.٦٦"
+    },
+    {
+      "id": "ped_m_white_black",
+      "name": "رجل أبيض وأسود",
+      "file": "peds/ped_m_white_black.glb",
+      "source": "Joe.glb",
+      "scale": 0.98,
+      "height_m": 1.69,
+      "palette": {
+        "light": "f2f2f2",
+        "dark": "1e1e1e"
+      },
+      "rig": "mixamo",
+      "default_clip": "Idle_2_fbx",
+      "walk_clip": "Walking",
+      "note": "أبيض + أسود"
+    },
+    {
+      "id": "ped_child_purple",
+      "name": "طفل بنفسجي",
+      "file": "peds/ped_child_purple.glb",
+      "source": "Joe.glb",
+      "scale": 0.65,
+      "height_m": 1.12,
+      "palette": {
+        "light": "6b4a8a",
+        "dark": "1c1c1c"
+      },
+      "rig": "mixamo",
+      "default_clip": "Idle_2_fbx",
+      "walk_clip": "Walking",
+      "note": "طفل — مقياس ٠.٦٥"
+    },
+    {
+      "id": "ped_m_orange",
+      "name": "عامل برتقالي",
+      "file": "peds/ped_m_orange.glb",
+      "source": "Josh.glb",
+      "scale": 0.94,
+      "height_m": 1.62,
+      "palette": {
+        "light": "e08a1e",
+        "dark": "22303f"
+      },
+      "rig": "mixamo",
+      "default_clip": "Idle_2_fbx",
+      "walk_clip": "Walking",
+      "note": "سترة برتقالية (عمّال)"
+    },
+    {
+      "id": "ped_child_josh",
+      "name": "طفل أبيض",
+      "file": "peds/ped_child_josh.glb",
+      "source": "Josh.glb",
+      "scale": 0.64,
+      "height_m": 1.1,
+      "palette": {
+        "light": "d8d8d8",
+        "dark": "3a3f46"
+      },
+      "rig": "mixamo",
+      "default_clip": "Idle_2_fbx",
+      "walk_clip": "Walking",
+      "note": "طفل — مقياس ٠.٦٤"
+    },
+    {
+      "id": "ped_m_grey2",
+      "name": "رجل رمادي طويل",
+      "file": "peds/ped_m_grey2.glb",
+      "source": "Leonard.glb",
+      "scale": 1.07,
+      "height_m": 1.84,
+      "palette": {
+        "light": "d9d9d9",
+        "dark": "1e1e1e"
+      },
+      "rig": "mixamo",
+      "default_clip": "Idle_2_fbx",
+      "walk_clip": "Walking",
+      "note": "رمادي فاتح"
+    },
+    {
+      "id": "ped_m_worker",
+      "name": "عامل ورشة برتقالي",
+      "file": "peds/ped_m_worker.glb",
+      "source": "Pete.glb",
+      "scale": 1.0,
+      "height_m": 1.72,
+      "palette": {
+        "light": "e08a1e",
+        "dark": "22303f"
+      },
+      "rig": "mixamo",
+      "default_clip": "Idle_2_fbx",
+      "walk_clip": "Walking",
+      "note": "سترة عاكسة برتقالية"
+    },
+    {
+      "id": "ped_child_pete",
+      "name": "طفل عامل",
+      "file": "peds/ped_child_pete.glb",
+      "source": "Pete.glb",
+      "scale": 0.66,
+      "height_m": 1.14,
+      "palette": {
+        "light": "e8e8e8",
+        "dark": "3a3f46"
+      },
+      "rig": "mixamo",
+      "default_clip": "Idle_2_fbx",
+      "walk_clip": "Walking",
+      "note": "طفل — مقياس ٠.٦٦"
+    },
+    {
+      "id": "ped_w_abaya_black",
+      "name": "امرأة عباية سوداء",
+      "file": "peds/ped_w_abaya_black.glb",
+      "source": "clothing/Martha_abaya_hijab.glb",
+      "scale": 1.0,
+      "height_m": 1.75,
+      "palette": {
+        "light": "-",
+        "dark": "-"
+      },
+      "rig": "mixamo",
+      "default_clip": "Idle_2_fbx",
+      "walk_clip": "Walking",
+      "note": "العباية الأصلية المعتمدة"
+    },
+    {
+      "id": "ped_w_abaya_navy",
+      "name": "امرأة عباية كحلية",
+      "file": "peds/ped_w_abaya_navy.glb",
+      "source": "clothing/Martha_abaya_hijab.glb",
+      "scale": 0.95,
+      "height_m": 1.66,
+      "palette": {
+        "light": "2a3550",
+        "dark": "12161f"
+      },
+      "rig": "mixamo",
+      "default_clip": "Idle_2_fbx",
+      "walk_clip": "Walking",
+      "note": "عباية كحلي"
+    },
+    {
+      "id": "ped_w_abaya_green",
+      "name": "امرأة عباية خضراء",
+      "file": "peds/ped_w_abaya_green.glb",
+      "source": "clothing/Martha_abaya_hijab.glb",
+      "scale": 1.03,
+      "height_m": 1.8,
+      "palette": {
+        "light": "243a2c",
+        "dark": "0e1410"
+      },
+      "rig": "mixamo",
+      "default_clip": "Idle_2_fbx",
+      "walk_clip": "Walking",
+      "note": "عباية أخضر غامق"
+    },
+    {
+      "id": "ped_w_zubun_teal",
+      "name": "امرأة زبن فيروزي",
+      "file": "peds/ped_w_zubun_teal.glb",
+      "source": "clothing/Martha_zubun_hijab.glb",
+      "scale": 1.0,
+      "height_m": 1.77,
+      "palette": {
+        "light": "-",
+        "dark": "-"
+      },
+      "rig": "mixamo",
+      "default_clip": "Idle_2_fbx",
+      "walk_clip": "Walking",
+      "note": "الزبن الأصلي المعتمد"
+    },
+    {
+      "id": "ped_w_zubun_blue",
+      "name": "امرأة زبن أزرق",
+      "file": "peds/ped_w_zubun_blue.glb",
+      "source": "clothing/Martha_zubun_hijab.glb",
+      "scale": 0.97,
+      "height_m": 1.72,
+      "palette": {
+        "light": "3f7fb8",
+        "dark": "3f7fb8"
+      },
+      "rig": "mixamo",
+      "default_clip": "Idle_2_fbx",
+      "walk_clip": "Walking",
+      "note": "زبن أزرق — لون واحد (mono)"
+    },
+    {
+      "id": "ped_w_zubun_purple",
+      "name": "امرأة زبن بنفسجي",
+      "file": "peds/ped_w_zubun_purple.glb",
+      "source": "clothing/Martha_zubun_hijab.glb",
+      "scale": 1.02,
+      "height_m": 1.81,
+      "palette": {
+        "light": "7a4f9c",
+        "dark": "7a4f9c"
+      },
+      "rig": "mixamo",
+      "default_clip": "Idle_2_fbx",
+      "walk_clip": "Walking",
+      "note": "زبن بنفسجي — لون واحد (mono)"
+    },
+    {
+      "id": "ped_w_elder",
+      "name": "عجوز",
+      "file": "peds/ped_w_elder.glb",
+      "source": "Grandmother.glb",
+      "scale": 1.0,
+      "height_m": 1.6,
+      "palette": {
+        "light": "c8b08a",
+        "dark": "6b5236"
+      },
+      "rig": "mixamo",
+      "default_clip": "Idle_2_fbx",
+      "walk_clip": "Walking",
+      "note": "الجدة — بلوزة بيضاء وبنطال بني"
+    },
+    {
+      "id": "ped_w_elder2",
+      "name": "عجوز ثانية",
+      "file": "peds/ped_w_elder2.glb",
+      "source": "Grandmother.glb",
+      "scale": 0.93,
+      "height_m": 1.49,
+      "palette": {
+        "light": "b8b0a0",
+        "dark": "4a3a2a"
+      },
+      "rig": "mixamo",
+      "default_clip": "Idle_2_fbx",
+      "walk_clip": "Walking",
+      "note": "الجدة — لون أفتح"
+    }
+  ],
+  "pedestrian_notes": {
+    "purpose": "تنويع الشارع: نفس الـrig ونفس المقاطع، بس خامات ملوّنة مختلفة + مقياس مختلف.",
+    "method": "إعادة تلوين التكستر فقط — لا تغيير في الميش ولا في الهيكل. جلد/شعر/شفايف محفوظة. الرجال بتدرّج لونين (قميص/بنطال)، والزبن الأزرق والبنفسجي بلون واحد (mono.py) عشان القماش يطلع قماش واحد مو قطعتين.",
+    "count": 17,
+    "scale_range": "0.64–1.07 (الأطفال 0.64–0.66)",
+    "source_files": "lite/{Adam,Brian,David,James,Joe,Josh,Leonard,Pete}.glb + clothing/{Martha_abaya_hijab,Martha_zubun_hijab}.glb + Grandmother.glb",
+    "scripts": "work/pedestrians/ (duo.py, one.sh, run.sh, scalenode.mjs, setall.mjs)",
+    "rejected": "شُطب: ped_m_red, ped_m_blue, ped_m_denim, ped_m_brown, ped_m_yellow, ped_m_green, ped_m_black_tan, ped_m_navy, ped_m_beige — بقع/طبعة على الصدر أو حذاء ملوّن أو لون واحد."
+  }
+}

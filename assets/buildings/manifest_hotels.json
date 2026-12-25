@@ -1,0 +1,1145 @@
+{
+  "pack": "hotels_web",
+  "version": "0.6.0",
+  "units": "meter",
+  "up_axis": "Y",
+  "front_axis": "-Z",
+  "note": "Compressed hotel pack: _full (interactive, quantized + WebP) and _lod (far view, ~4200 tris).",
+  "hotels": [
+    {
+      "id": "hotel1",
+      "name_ar": "فندق الجبري بلازا",
+      "style": "glass",
+      "dimensions_m": {
+        "width": 22.0,
+        "depth": 18.0,
+        "height": 39.4,
+        "floors": 12,
+        "floor_heights": [
+          4.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2
+        ],
+        "floor_levels": [
+          0.0,
+          4.2,
+          7.4,
+          10.6,
+          13.8,
+          17.0,
+          20.2,
+          23.4,
+          26.6,
+          29.8,
+          33.0,
+          36.2
+        ]
+      },
+      "files": {
+        "full": "hotel1_full.glb",
+        "lod": "hotel1_lod.glb"
+      },
+      "bytes": {
+        "full": 2722396,
+        "lod": 183208
+      },
+      "triangles": {
+        "full": 47788,
+        "lod": 4200
+      },
+      "compression": {
+        "mesh": "KHR_mesh_quantization (native in three.js)",
+        "texture": "EXT_texture_webp @384px"
+      },
+      "elevator": {
+        "shaft_node": "hotel1_elevator_shaft",
+        "shaft_center": [
+          -9.4,
+          0.0,
+          0.0
+        ],
+        "shaft_inner_m": [
+          1.6,
+          2.2
+        ],
+        "shaft_outer_m": [
+          2.0,
+          2.6
+        ],
+        "door_opening_m": [
+          1.2,
+          2.1
+        ],
+        "door_slide_axis": "z",
+        "door_slide_distance_m": 0.62,
+        "doors_L": [
+          "hotel1_elevator_door_L_F00",
+          "hotel1_elevator_door_L_F01",
+          "hotel1_elevator_door_L_F02",
+          "hotel1_elevator_door_L_F03",
+          "hotel1_elevator_door_L_F04",
+          "hotel1_elevator_door_L_F05",
+          "hotel1_elevator_door_L_F06",
+          "hotel1_elevator_door_L_F07",
+          "hotel1_elevator_door_L_F08",
+          "hotel1_elevator_door_L_F09",
+          "hotel1_elevator_door_L_F10",
+          "hotel1_elevator_door_L_F11"
+        ],
+        "doors_R": [
+          "hotel1_elevator_door_R_F00",
+          "hotel1_elevator_door_R_F01",
+          "hotel1_elevator_door_R_F02",
+          "hotel1_elevator_door_R_F03",
+          "hotel1_elevator_door_R_F04",
+          "hotel1_elevator_door_R_F05",
+          "hotel1_elevator_door_R_F06",
+          "hotel1_elevator_door_R_F07",
+          "hotel1_elevator_door_R_F08",
+          "hotel1_elevator_door_R_F09",
+          "hotel1_elevator_door_R_F10",
+          "hotel1_elevator_door_R_F11"
+        ],
+        "doors_by_floor": [
+          {
+            "floor": 0,
+            "L": [
+              "hotel1_elevator_door_L_F00"
+            ],
+            "R": [
+              "hotel1_elevator_door_R_F00"
+            ],
+            "button": [
+              "hotel1_elevator_button_F00"
+            ]
+          },
+          {
+            "floor": 1,
+            "L": [
+              "hotel1_elevator_door_L_F01"
+            ],
+            "R": [
+              "hotel1_elevator_door_R_F01"
+            ],
+            "button": [
+              "hotel1_elevator_button_F01"
+            ]
+          },
+          {
+            "floor": 2,
+            "L": [
+              "hotel1_elevator_door_L_F02"
+            ],
+            "R": [
+              "hotel1_elevator_door_R_F02"
+            ],
+            "button": [
+              "hotel1_elevator_button_F02"
+            ]
+          },
+          {
+            "floor": 3,
+            "L": [
+              "hotel1_elevator_door_L_F03"
+            ],
+            "R": [
+              "hotel1_elevator_door_R_F03"
+            ],
+            "button": [
+              "hotel1_elevator_button_F03"
+            ]
+          },
+          {
+            "floor": 4,
+            "L": [
+              "hotel1_elevator_door_L_F04"
+            ],
+            "R": [
+              "hotel1_elevator_door_R_F04"
+            ],
+            "button": [
+              "hotel1_elevator_button_F04"
+            ]
+          },
+          {
+            "floor": 5,
+            "L": [
+              "hotel1_elevator_door_L_F05"
+            ],
+            "R": [
+              "hotel1_elevator_door_R_F05"
+            ],
+            "button": [
+              "hotel1_elevator_button_F05"
+            ]
+          },
+          {
+            "floor": 6,
+            "L": [
+              "hotel1_elevator_door_L_F06"
+            ],
+            "R": [
+              "hotel1_elevator_door_R_F06"
+            ],
+            "button": [
+              "hotel1_elevator_button_F06"
+            ]
+          },
+          {
+            "floor": 7,
+            "L": [
+              "hotel1_elevator_door_L_F07"
+            ],
+            "R": [
+              "hotel1_elevator_door_R_F07"
+            ],
+            "button": [
+              "hotel1_elevator_button_F07"
+            ]
+          },
+          {
+            "floor": 8,
+            "L": [
+              "hotel1_elevator_door_L_F08"
+            ],
+            "R": [
+              "hotel1_elevator_door_R_F08"
+            ],
+            "button": [
+              "hotel1_elevator_button_F08"
+            ]
+          },
+          {
+            "floor": 9,
+            "L": [
+              "hotel1_elevator_door_L_F09"
+            ],
+            "R": [
+              "hotel1_elevator_door_R_F09"
+            ],
+            "button": [
+              "hotel1_elevator_button_F09"
+            ]
+          },
+          {
+            "floor": 10,
+            "L": [
+              "hotel1_elevator_door_L_F10"
+            ],
+            "R": [
+              "hotel1_elevator_door_R_F10"
+            ],
+            "button": [
+              "hotel1_elevator_button_F10"
+            ]
+          },
+          {
+            "floor": 11,
+            "L": [
+              "hotel1_elevator_door_L_F11"
+            ],
+            "R": [
+              "hotel1_elevator_door_R_F11"
+            ],
+            "button": [
+              "hotel1_elevator_button_F11"
+            ]
+          }
+        ],
+        "floors": [
+          {
+            "index": 0,
+            "y": 0.0,
+            "clear_height": 4.2
+          },
+          {
+            "index": 1,
+            "y": 4.2,
+            "clear_height": 3.2
+          },
+          {
+            "index": 2,
+            "y": 7.4,
+            "clear_height": 3.2
+          },
+          {
+            "index": 3,
+            "y": 10.6,
+            "clear_height": 3.2
+          },
+          {
+            "index": 4,
+            "y": 13.8,
+            "clear_height": 3.2
+          },
+          {
+            "index": 5,
+            "y": 17.0,
+            "clear_height": 3.2
+          },
+          {
+            "index": 6,
+            "y": 20.2,
+            "clear_height": 3.2
+          },
+          {
+            "index": 7,
+            "y": 23.4,
+            "clear_height": 3.2
+          },
+          {
+            "index": 8,
+            "y": 26.6,
+            "clear_height": 3.2
+          },
+          {
+            "index": 9,
+            "y": 29.8,
+            "clear_height": 3.2
+          },
+          {
+            "index": 10,
+            "y": 33.0,
+            "clear_height": 3.2
+          },
+          {
+            "index": 11,
+            "y": 36.2,
+            "clear_height": 3.2
+          }
+        ]
+      },
+      "lights": [
+        {
+          "pos": [
+            0.0,
+            3.2,
+            0.0
+          ],
+          "color": [
+            1.0,
+            0.92,
+            0.78
+          ],
+          "intensity": 2.2,
+          "radius": 8.0
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "hotel2",
+      "name_ar": "فندق دار الحجر",
+      "style": "stone",
+      "dimensions_m": {
+        "width": 26.0,
+        "depth": 16.0,
+        "height": 29.8,
+        "floors": 9,
+        "floor_heights": [
+          4.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2
+        ],
+        "floor_levels": [
+          0.0,
+          4.2,
+          7.4,
+          10.6,
+          13.8,
+          17.0,
+          20.2,
+          23.4,
+          26.6
+        ]
+      },
+      "files": {
+        "full": "hotel2_full.glb",
+        "lod": "hotel2_lod.glb"
+      },
+      "bytes": {
+        "full": 2795788,
+        "lod": 148188
+      },
+      "triangles": {
+        "full": 44300,
+        "lod": 4200
+      },
+      "compression": {
+        "mesh": "KHR_mesh_quantization (native in three.js)",
+        "texture": "EXT_texture_webp @384px"
+      },
+      "elevator": {
+        "shaft_node": "hotel2_elevator_shaft",
+        "shaft_center": [
+          -11.4,
+          0.0,
+          0.0
+        ],
+        "shaft_inner_m": [
+          1.6,
+          2.2
+        ],
+        "shaft_outer_m": [
+          2.0,
+          2.6
+        ],
+        "door_opening_m": [
+          1.2,
+          2.1
+        ],
+        "door_slide_axis": "z",
+        "door_slide_distance_m": 0.62,
+        "doors_L": [
+          "hotel2_elevator_door_L_F00",
+          "hotel2_elevator_door_L_F01",
+          "hotel2_elevator_door_L_F02",
+          "hotel2_elevator_door_L_F03",
+          "hotel2_elevator_door_L_F04",
+          "hotel2_elevator_door_L_F05",
+          "hotel2_elevator_door_L_F06",
+          "hotel2_elevator_door_L_F07",
+          "hotel2_elevator_door_L_F08"
+        ],
+        "doors_R": [
+          "hotel2_elevator_door_R_F00",
+          "hotel2_elevator_door_R_F01",
+          "hotel2_elevator_door_R_F02",
+          "hotel2_elevator_door_R_F03",
+          "hotel2_elevator_door_R_F04",
+          "hotel2_elevator_door_R_F05",
+          "hotel2_elevator_door_R_F06",
+          "hotel2_elevator_door_R_F07",
+          "hotel2_elevator_door_R_F08"
+        ],
+        "doors_by_floor": [
+          {
+            "floor": 0,
+            "L": [
+              "hotel2_elevator_door_L_F00"
+            ],
+            "R": [
+              "hotel2_elevator_door_R_F00"
+            ],
+            "button": [
+              "hotel2_elevator_button_F00"
+            ]
+          },
+          {
+            "floor": 1,
+            "L": [
+              "hotel2_elevator_door_L_F01"
+            ],
+            "R": [
+              "hotel2_elevator_door_R_F01"
+            ],
+            "button": [
+              "hotel2_elevator_button_F01"
+            ]
+          },
+          {
+            "floor": 2,
+            "L": [
+              "hotel2_elevator_door_L_F02"
+            ],
+            "R": [
+              "hotel2_elevator_door_R_F02"
+            ],
+            "button": [
+              "hotel2_elevator_button_F02"
+            ]
+          },
+          {
+            "floor": 3,
+            "L": [
+              "hotel2_elevator_door_L_F03"
+            ],
+            "R": [
+              "hotel2_elevator_door_R_F03"
+            ],
+            "button": [
+              "hotel2_elevator_button_F03"
+            ]
+          },
+          {
+            "floor": 4,
+            "L": [
+              "hotel2_elevator_door_L_F04"
+            ],
+            "R": [
+              "hotel2_elevator_door_R_F04"
+            ],
+            "button": [
+              "hotel2_elevator_button_F04"
+            ]
+          },
+          {
+            "floor": 5,
+            "L": [
+              "hotel2_elevator_door_L_F05"
+            ],
+            "R": [
+              "hotel2_elevator_door_R_F05"
+            ],
+            "button": [
+              "hotel2_elevator_button_F05"
+            ]
+          },
+          {
+            "floor": 6,
+            "L": [
+              "hotel2_elevator_door_L_F06"
+            ],
+            "R": [
+              "hotel2_elevator_door_R_F06"
+            ],
+            "button": [
+              "hotel2_elevator_button_F06"
+            ]
+          },
+          {
+            "floor": 7,
+            "L": [
+              "hotel2_elevator_door_L_F07"
+            ],
+            "R": [
+              "hotel2_elevator_door_R_F07"
+            ],
+            "button": [
+              "hotel2_elevator_button_F07"
+            ]
+          },
+          {
+            "floor": 8,
+            "L": [
+              "hotel2_elevator_door_L_F08"
+            ],
+            "R": [
+              "hotel2_elevator_door_R_F08"
+            ],
+            "button": [
+              "hotel2_elevator_button_F08"
+            ]
+          }
+        ],
+        "floors": [
+          {
+            "index": 0,
+            "y": 0.0,
+            "clear_height": 4.2
+          },
+          {
+            "index": 1,
+            "y": 4.2,
+            "clear_height": 3.2
+          },
+          {
+            "index": 2,
+            "y": 7.4,
+            "clear_height": 3.2
+          },
+          {
+            "index": 3,
+            "y": 10.6,
+            "clear_height": 3.2
+          },
+          {
+            "index": 4,
+            "y": 13.8,
+            "clear_height": 3.2
+          },
+          {
+            "index": 5,
+            "y": 17.0,
+            "clear_height": 3.2
+          },
+          {
+            "index": 6,
+            "y": 20.2,
+            "clear_height": 3.2
+          },
+          {
+            "index": 7,
+            "y": 23.4,
+            "clear_height": 3.2
+          },
+          {
+            "index": 8,
+            "y": 26.6,
+            "clear_height": 3.2
+          }
+        ]
+      },
+      "lights": [
+        {
+          "pos": [
+            0.0,
+            3.2,
+            0.0
+          ],
+          "color": [
+            1.0,
+            0.92,
+            0.78
+          ],
+          "intensity": 2.2,
+          "radius": 8.0
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "hotel3",
+      "name_ar": "فندق بوابة تعز",
+      "style": "bands",
+      "dimensions_m": {
+        "width": 20.0,
+        "depth": 20.0,
+        "height": 33.0,
+        "floors": 10,
+        "floor_heights": [
+          4.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2
+        ],
+        "floor_levels": [
+          0.0,
+          4.2,
+          7.4,
+          10.6,
+          13.8,
+          17.0,
+          20.2,
+          23.4,
+          26.6,
+          29.8
+        ]
+      },
+      "files": {
+        "full": "hotel3_full.glb",
+        "lod": "hotel3_lod.glb"
+      },
+      "bytes": {
+        "full": 2952632,
+        "lod": 150040
+      },
+      "triangles": {
+        "full": 50720,
+        "lod": 4200
+      },
+      "compression": {
+        "mesh": "KHR_mesh_quantization (native in three.js)",
+        "texture": "EXT_texture_webp @384px"
+      },
+      "elevator": {
+        "shaft_node": "hotel3_elevator_shaft",
+        "shaft_center": [
+          -8.4,
+          0.0,
+          0.0
+        ],
+        "shaft_inner_m": [
+          1.6,
+          2.2
+        ],
+        "shaft_outer_m": [
+          2.0,
+          2.6
+        ],
+        "door_opening_m": [
+          1.2,
+          2.1
+        ],
+        "door_slide_axis": "z",
+        "door_slide_distance_m": 0.62,
+        "doors_L": [
+          "hotel3_elevator_door_L_F00",
+          "hotel3_elevator_door_L_F01",
+          "hotel3_elevator_door_L_F02",
+          "hotel3_elevator_door_L_F03",
+          "hotel3_elevator_door_L_F04",
+          "hotel3_elevator_door_L_F05",
+          "hotel3_elevator_door_L_F06",
+          "hotel3_elevator_door_L_F07",
+          "hotel3_elevator_door_L_F08",
+          "hotel3_elevator_door_L_F09"
+        ],
+        "doors_R": [
+          "hotel3_elevator_door_R_F00",
+          "hotel3_elevator_door_R_F01",
+          "hotel3_elevator_door_R_F02",
+          "hotel3_elevator_door_R_F03",
+          "hotel3_elevator_door_R_F04",
+          "hotel3_elevator_door_R_F05",
+          "hotel3_elevator_door_R_F06",
+          "hotel3_elevator_door_R_F07",
+          "hotel3_elevator_door_R_F08",
+          "hotel3_elevator_door_R_F09"
+        ],
+        "doors_by_floor": [
+          {
+            "floor": 0,
+            "L": [
+              "hotel3_elevator_door_L_F00"
+            ],
+            "R": [
+              "hotel3_elevator_door_R_F00"
+            ],
+            "button": [
+              "hotel3_elevator_button_F00"
+            ]
+          },
+          {
+            "floor": 1,
+            "L": [
+              "hotel3_elevator_door_L_F01"
+            ],
+            "R": [
+              "hotel3_elevator_door_R_F01"
+            ],
+            "button": [
+              "hotel3_elevator_button_F01"
+            ]
+          },
+          {
+            "floor": 2,
+            "L": [
+              "hotel3_elevator_door_L_F02"
+            ],
+            "R": [
+              "hotel3_elevator_door_R_F02"
+            ],
+            "button": [
+              "hotel3_elevator_button_F02"
+            ]
+          },
+          {
+            "floor": 3,
+            "L": [
+              "hotel3_elevator_door_L_F03"
+            ],
+            "R": [
+              "hotel3_elevator_door_R_F03"
+            ],
+            "button": [
+              "hotel3_elevator_button_F03"
+            ]
+          },
+          {
+            "floor": 4,
+            "L": [
+              "hotel3_elevator_door_L_F04"
+            ],
+            "R": [
+              "hotel3_elevator_door_R_F04"
+            ],
+            "button": [
+              "hotel3_elevator_button_F04"
+            ]
+          },
+          {
+            "floor": 5,
+            "L": [
+              "hotel3_elevator_door_L_F05"
+            ],
+            "R": [
+              "hotel3_elevator_door_R_F05"
+            ],
+            "button": [
+              "hotel3_elevator_button_F05"
+            ]
+          },
+          {
+            "floor": 6,
+            "L": [
+              "hotel3_elevator_door_L_F06"
+            ],
+            "R": [
+              "hotel3_elevator_door_R_F06"
+            ],
+            "button": [
+              "hotel3_elevator_button_F06"
+            ]
+          },
+          {
+            "floor": 7,
+            "L": [
+              "hotel3_elevator_door_L_F07"
+            ],
+            "R": [
+              "hotel3_elevator_door_R_F07"
+            ],
+            "button": [
+              "hotel3_elevator_button_F07"
+            ]
+          },
+          {
+            "floor": 8,
+            "L": [
+              "hotel3_elevator_door_L_F08"
+            ],
+            "R": [
+              "hotel3_elevator_door_R_F08"
+            ],
+            "button": [
+              "hotel3_elevator_button_F08"
+            ]
+          },
+          {
+            "floor": 9,
+            "L": [
+              "hotel3_elevator_door_L_F09"
+            ],
+            "R": [
+              "hotel3_elevator_door_R_F09"
+            ],
+            "button": [
+              "hotel3_elevator_button_F09"
+            ]
+          }
+        ],
+        "floors": [
+          {
+            "index": 0,
+            "y": 0.0,
+            "clear_height": 4.2
+          },
+          {
+            "index": 1,
+            "y": 4.2,
+            "clear_height": 3.2
+          },
+          {
+            "index": 2,
+            "y": 7.4,
+            "clear_height": 3.2
+          },
+          {
+            "index": 3,
+            "y": 10.6,
+            "clear_height": 3.2
+          },
+          {
+            "index": 4,
+            "y": 13.8,
+            "clear_height": 3.2
+          },
+          {
+            "index": 5,
+            "y": 17.0,
+            "clear_height": 3.2
+          },
+          {
+            "index": 6,
+            "y": 20.2,
+            "clear_height": 3.2
+          },
+          {
+            "index": 7,
+            "y": 23.4,
+            "clear_height": 3.2
+          },
+          {
+            "index": 8,
+            "y": 26.6,
+            "clear_height": 3.2
+          },
+          {
+            "index": 9,
+            "y": 29.8,
+            "clear_height": 3.2
+          }
+        ]
+      },
+      "lights": [
+        {
+          "pos": [
+            0.0,
+            3.2,
+            0.0
+          ],
+          "color": [
+            1.0,
+            0.92,
+            0.78
+          ],
+          "intensity": 2.2,
+          "radius": 8.0
+        }
+      ],
+      "license": "CC0-1.0"
+    },
+    {
+      "id": "hotel4",
+      "name_ar": "فندق الواحة",
+      "style": "chamfer",
+      "dimensions_m": {
+        "width": 24.0,
+        "depth": 22.0,
+        "height": 26.6,
+        "floors": 8,
+        "floor_heights": [
+          4.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2,
+          3.2
+        ],
+        "floor_levels": [
+          0.0,
+          4.2,
+          7.4,
+          10.6,
+          13.8,
+          17.0,
+          20.2,
+          23.4
+        ]
+      },
+      "files": {
+        "full": "hotel4_full.glb",
+        "lod": "hotel4_lod.glb"
+      },
+      "bytes": {
+        "full": 2422956,
+        "lod": 147936
+      },
+      "triangles": {
+        "full": 37916,
+        "lod": 4200
+      },
+      "compression": {
+        "mesh": "KHR_mesh_quantization (native in three.js)",
+        "texture": "EXT_texture_webp @384px"
+      },
+      "elevator": {
+        "shaft_node": "hotel4_elevator_shaft",
+        "shaft_center": [
+          -10.4,
+          0.0,
+          0.0
+        ],
+        "shaft_inner_m": [
+          1.6,
+          2.2
+        ],
+        "shaft_outer_m": [
+          2.0,
+          2.6
+        ],
+        "door_opening_m": [
+          1.2,
+          2.1
+        ],
+        "door_slide_axis": "z",
+        "door_slide_distance_m": 0.62,
+        "doors_L": [
+          "hotel4_elevator_door_L_F00",
+          "hotel4_elevator_door_L_F01",
+          "hotel4_elevator_door_L_F02",
+          "hotel4_elevator_door_L_F03",
+          "hotel4_elevator_door_L_F04",
+          "hotel4_elevator_door_L_F05",
+          "hotel4_elevator_door_L_F06",
+          "hotel4_elevator_door_L_F07"
+        ],
+        "doors_R": [
+          "hotel4_elevator_door_R_F00",
+          "hotel4_elevator_door_R_F01",
+          "hotel4_elevator_door_R_F02",
+          "hotel4_elevator_door_R_F03",
+          "hotel4_elevator_door_R_F04",
+          "hotel4_elevator_door_R_F05",
+          "hotel4_elevator_door_R_F06",
+          "hotel4_elevator_door_R_F07"
+        ],
+        "doors_by_floor": [
+          {
+            "floor": 0,
+            "L": [
+              "hotel4_elevator_door_L_F00"
+            ],
+            "R": [
+              "hotel4_elevator_door_R_F00"
+            ],
+            "button": [
+              "hotel4_elevator_button_F00"
+            ]
+          },
+          {
+            "floor": 1,
+            "L": [
+              "hotel4_elevator_door_L_F01"
+            ],
+            "R": [
+              "hotel4_elevator_door_R_F01"
+            ],
+            "button": [
+              "hotel4_elevator_button_F01"
+            ]
+          },
+          {
+            "floor": 2,
+            "L": [
+              "hotel4_elevator_door_L_F02"
+            ],
+            "R": [
+              "hotel4_elevator_door_R_F02"
+            ],
+            "button": [
+              "hotel4_elevator_button_F02"
+            ]
+          },
+          {
+            "floor": 3,
+            "L": [
+              "hotel4_elevator_door_L_F03"
+            ],
+            "R": [
+              "hotel4_elevator_door_R_F03"
+            ],
+            "button": [
+              "hotel4_elevator_button_F03"
+            ]
+          },
+          {
+            "floor": 4,
+            "L": [
+              "hotel4_elevator_door_L_F04"
+            ],
+            "R": [
+              "hotel4_elevator_door_R_F04"
+            ],
+            "button": [
+              "hotel4_elevator_button_F04"
+            ]
+          },
+          {
+            "floor": 5,
+            "L": [
+              "hotel4_elevator_door_L_F05"
+            ],
+            "R": [
+              "hotel4_elevator_door_R_F05"
+            ],
+            "button": [
+              "hotel4_elevator_button_F05"
+            ]
+          },
+          {
+            "floor": 6,
+            "L": [
+              "hotel4_elevator_door_L_F06"
+            ],
+            "R": [
+              "hotel4_elevator_door_R_F06"
+            ],
+            "button": [
+              "hotel4_elevator_button_F06"
+            ]
+          },
+          {
+            "floor": 7,
+            "L": [
+              "hotel4_elevator_door_L_F07"
+            ],
+            "R": [
+              "hotel4_elevator_door_R_F07"
+            ],
+            "button": [
+              "hotel4_elevator_button_F07"
+            ]
+          }
+        ],
+        "floors": [
+          {
+            "index": 0,
+            "y": 0.0,
+            "clear_height": 4.2
+          },
+          {
+            "index": 1,
+            "y": 4.2,
+            "clear_height": 3.2
+          },
+          {
+            "index": 2,
+            "y": 7.4,
+            "clear_height": 3.2
+          },
+          {
+            "index": 3,
+            "y": 10.6,
+            "clear_height": 3.2
+          },
+          {
+            "index": 4,
+            "y": 13.8,
+            "clear_height": 3.2
+          },
+          {
+            "index": 5,
+            "y": 17.0,
+            "clear_height": 3.2
+          },
+          {
+            "index": 6,
+            "y": 20.2,
+            "clear_height": 3.2
+          },
+          {
+            "index": 7,
+            "y": 23.4,
+            "clear_height": 3.2
+          }
+        ]
+      },
+      "lights": [
+        {
+          "pos": [
+            0.0,
+            3.2,
+            0.0
+          ],
+          "color": [
+            1.0,
+            0.92,
+            0.78
+          ],
+          "intensity": 2.2,
+          "radius": 8.0
+        }
+      ],
+      "license": "CC0-1.0"
+    }
+  ],
+  "totals": {
+    "full_mb": 10.39,
+    "lod_mb": 0.6
+  }
+}
